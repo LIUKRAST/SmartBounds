@@ -6,6 +6,7 @@ import com.simibubi.create.content.kinetics.belt.BeltBlockEntity;
 import com.simibubi.create.content.kinetics.belt.item.BeltConnectorItem;
 import com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack;
 import com.simibubi.create.content.kinetics.chainConveyor.ChainConveyorBlockEntity;
+import com.simibubi.create.content.logistics.depot.EjectorBlockEntity;
 import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBehaviour;
 import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlock;
 import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlockEntity;
@@ -42,7 +43,10 @@ public class BenchScenes {
             new Scene("arms", (level, origin) -> grid(level, origin, 10, 3, pos -> level.setBlock(pos, AllBlocks.MECHANICAL_ARM.getDefaultState(), 3))),
             new Scene("deployers_psi", BenchScenes::deployersAndPsi),
             new Scene("rollers", (level, origin) -> grid(level, origin, 10, 3, pos -> level.setBlock(pos, AllBlocks.MECHANICAL_ROLLER.getDefaultState(), 3))),
-            new Scene("ejectors", (level, origin) -> grid(level, origin, 10, 3, pos -> level.setBlock(pos, AllBlocks.WEIGHTED_EJECTOR.getDefaultState(), 3)))
+            new Scene("ejectors", (level, origin) -> grid(level, origin, 10, 3, pos -> {
+                level.setBlock(pos, AllBlocks.WEIGHTED_EJECTOR.getDefaultState(), 3);
+                ((EjectorBlockEntity) level.getBlockEntity(pos)).setTarget(8, 2);
+            }))
     );
 
     private static void grid(ServerLevel level, BlockPos origin, int size, int spacing, java.util.function.Consumer<BlockPos> placer) {

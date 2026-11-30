@@ -14,6 +14,7 @@ We currently support:
 - [PSI & Deployers](#psi--deployers)
 - [Rollers](#rollers)
 - [Frog Ports](#frog-ports)
+- [Weighted Ejectors](#weighted-ejectors)
 
 ## What are render bounds?
 Usually, to optimize performance, all blocks that are behind/outside your screen are not rendered to avoid useless computations.
@@ -53,6 +54,10 @@ They do have a smart render bounding box, but if you break the chain conveyor, i
 Pretty unique, huh?
 I've seen in my worlds entire bounding boxes going all the way for thousands of blocks.
 
+## Weighted Ejectors
+- Create renders every ejector in the loaded world, even behind the camera (infinite render bounds)
+- The render bounds now cover the ejector and the flight path of the launched items, and are recomputed only when the target changes
+
 ## Config
-Every change can be turned off in `config/smart_bounds-client.toml` (`mechanicalArms`, `belts`, `chainConveyors`, `factoryPanels`, `frogports`, `psiAndDeployers`, `rollers`).
+Every change can be turned off in `config/smart_bounds-client.toml` (`mechanicalArms`, `belts`, `chainConveyors`, `factoryPanels`, `frogports`, `psiAndDeployers`, `rollers`, `ejectors`).
 If something from one of these blocks disappears while it is still on screen, turn off that option and open an issue.

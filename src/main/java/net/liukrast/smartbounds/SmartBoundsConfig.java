@@ -17,6 +17,7 @@ public class SmartBoundsConfig {
     public static final ModConfigSpec.BooleanValue FROGPORTS = option("frogports");
     public static final ModConfigSpec.BooleanValue PSI_AND_DEPLOYERS = option("psiAndDeployers");
     public static final ModConfigSpec.BooleanValue ROLLERS = option("rollers");
+    public static final ModConfigSpec.BooleanValue EJECTORS = option("ejectors");
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 

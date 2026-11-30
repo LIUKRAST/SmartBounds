@@ -15,7 +15,8 @@
     "FactoryPanelBlockEntityMixin",
     "PSIAndDeployerBlockEntitiesMixin",
     "RollerBlockEntityMixin",
-    "FrogPortBlockEntityMixin"
+    "FrogPortBlockEntityMixin",
+    "EjectorBlockEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

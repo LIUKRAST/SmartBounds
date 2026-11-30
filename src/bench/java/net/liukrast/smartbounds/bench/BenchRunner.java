@@ -50,7 +50,7 @@ public class BenchRunner {
     private static final List<ModConfigSpec.BooleanValue> OPTIONS = List.of(
             SmartBoundsConfig.MECHANICAL_ARMS, SmartBoundsConfig.BELTS, SmartBoundsConfig.CHAIN_CONVEYORS,
             SmartBoundsConfig.FACTORY_PANELS, SmartBoundsConfig.FROGPORTS, SmartBoundsConfig.PSI_AND_DEPLOYERS,
-            SmartBoundsConfig.ROLLERS);
+            SmartBoundsConfig.ROLLERS, SmartBoundsConfig.EJECTORS);
 
     private record View(String name, Vec3 offset, float yaw, float pitch) {}
 
