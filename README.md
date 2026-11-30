@@ -42,7 +42,7 @@ Now they only update if the block is broken and replaced, reducing the lag.
 ![Comparison](images/chain_conveyors.png)
 ## Factory Panels
 - Update cached bounding box every time connections change
-- Changed the bounding box to match the precise gauge connections
+- Changed the bounding box to match the precise gauge connections, including the connection lines added by other mods
 ![Comparison](images/factory_panels.png)
 ## PSI & Deployers
 - Changed the bounding box to match the precise PSI/Deployer direction/Length

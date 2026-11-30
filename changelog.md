@@ -6,6 +6,7 @@ Dependencies
 Fixes
 - Factory Gauge connections coming from the east or south edge of the render bounds no longer disappear too early
 - Factory Gauge and Chain Conveyor render bounds now update when a connection is replaced by another one, not only when the number of connections changes
+- Factory Gauge render bounds include every connection line the gauge draws, also the ones added by other mods such as Deployer
 - Belt segments other than the first one keep a one-block render bound instead of a box as long as the whole belt
 
 Performance

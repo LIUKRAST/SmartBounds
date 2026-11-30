@@ -157,6 +157,7 @@ public class BenchRunner {
         mc.options.enableVsync().set(false);
         mc.options.pauseOnLostFocus = false;
         mc.options.hideGui = true;
+        LOGGER.info("SB-BENCH framebuffer {}x{}", mc.getWindow().getWidth(), mc.getWindow().getHeight());
         var server = mc.getSingleplayerServer();
         server.execute(() -> server.overworld().setDayTime(6000));
     }
