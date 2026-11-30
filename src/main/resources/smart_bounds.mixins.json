@@ -16,7 +16,9 @@
     "PSIAndDeployerBlockEntitiesMixin",
     "RollerBlockEntityMixin",
     "FrogPortBlockEntityMixin",
-    "EjectorBlockEntityMixin"
+    "EjectorBlockEntityMixin",
+    "TrackBlockEntityMixin",
+    "SchematicannonBlockEntityMixin"
   ],
   "injectors": {
     "defaultRequire": 1

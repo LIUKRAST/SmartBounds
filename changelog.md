@@ -11,6 +11,7 @@ Fixes
 Performance
 - Frog Ports compute their render bounds once per target instead of looking up the chain position twice every frame
 - Weighted Ejectors are no longer rendered everywhere in the loaded world: their render bounds now cover the ejector and the flight path of the launched items
+- Curved tracks and Schematicannons are no longer rendered everywhere in the loaded world: their render bounds now cover the curves and the flight path of the launched blocks
 
 New
 - Client config (`config/smart_bounds-client.toml`) to turn off the smaller render bounds for each block type

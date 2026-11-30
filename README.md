@@ -15,6 +15,8 @@ We currently support:
 - [Rollers](#rollers)
 - [Frog Ports](#frog-ports)
 - [Weighted Ejectors](#weighted-ejectors)
+- [Curved Tracks](#curved-tracks)
+- [Schematicannons](#schematicannons)
 
 ## What are render bounds?
 Usually, to optimize performance, all blocks that are behind/outside your screen are not rendered to avoid useless computations.
@@ -58,6 +60,14 @@ I've seen in my worlds entire bounding boxes going all the way for thousands of 
 - Create renders every ejector in the loaded world, even behind the camera (infinite render bounds)
 - The render bounds now cover the ejector and the flight path of the launched items, and are recomputed only when the target changes
 
+## Curved Tracks
+- Create renders every curved track in the loaded world, even behind the camera (infinite render bounds)
+- The render bounds now cover the curves that start from the track, using the bounds Create already computes for each curve
+
+## Schematicannons
+- Create renders every schematicannon in the loaded world, even behind the camera (infinite render bounds)
+- The render bounds now cover the cannon and the flight path of the blocks it is launching
+
 ## Config
-Every change can be turned off in `config/smart_bounds-client.toml` (`mechanicalArms`, `belts`, `chainConveyors`, `factoryPanels`, `frogports`, `psiAndDeployers`, `rollers`, `ejectors`).
+Every change can be turned off in `config/smart_bounds-client.toml` (`mechanicalArms`, `belts`, `chainConveyors`, `factoryPanels`, `frogports`, `psiAndDeployers`, `rollers`, `ejectors`, `tracks`, `schematicannons`).
 If something from one of these blocks disappears while it is still on screen, turn off that option and open an issue.

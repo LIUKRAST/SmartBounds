@@ -18,6 +18,8 @@ public class SmartBoundsConfig {
     public static final ModConfigSpec.BooleanValue PSI_AND_DEPLOYERS = option("psiAndDeployers");
     public static final ModConfigSpec.BooleanValue ROLLERS = option("rollers");
     public static final ModConfigSpec.BooleanValue EJECTORS = option("ejectors");
+    public static final ModConfigSpec.BooleanValue TRACKS = option("tracks");
+    public static final ModConfigSpec.BooleanValue SCHEMATICANNONS = option("schematicannons");
 
     public static final ModConfigSpec SPEC = BUILDER.build();
 
