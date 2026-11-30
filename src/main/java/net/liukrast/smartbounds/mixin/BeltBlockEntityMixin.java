@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.simibubi.create.content.kinetics.belt.BeltBlock;
 import com.simibubi.create.content.kinetics.belt.BeltBlockEntity;
 import com.simibubi.create.content.kinetics.belt.BeltSlope;
+import net.liukrast.smartbounds.SmartBoundsConfig;
 import net.minecraft.core.Direction;
 import net.minecraft.world.phys.AABB;
 import org.spongepowered.asm.mixin.Mixin;
@@ -20,6 +21,7 @@ public class BeltBlockEntityMixin {
     @Inject(method = "createRenderBoundingBox", at = @At("RETURN"), cancellable = true)
     private void createRenderBoundingBox(CallbackInfoReturnable<AABB> cir) {
         var that = BeltBlockEntity.class.cast(this);
+        if(!that.isController() || !SmartBoundsConfig.enabled(SmartBoundsConfig.BELTS)) return;
         var l = that.beltLength-1;
         var dir = that.getBlockState().getValue(BeltBlock.HORIZONTAL_FACING);
         var slope = that.getBlockState().getValue(BeltBlock.SLOPE);
@@ -41,6 +43,7 @@ public class BeltBlockEntityMixin {
 
     @WrapWithCondition(method = "tick", at = @At(value = "INVOKE", target = "Lcom/simibubi/create/content/kinetics/belt/BeltBlockEntity;invalidateRenderBoundingBox()V"))
     private boolean tick(BeltBlockEntity instance) {
+        if(!SmartBoundsConfig.enabled(SmartBoundsConfig.BELTS)) return true;
         if(smart_bounds$storedLength != beltLength) {
             smart_bounds$storedLength = beltLength;
             return true;

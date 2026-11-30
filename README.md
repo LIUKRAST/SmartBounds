@@ -52,3 +52,7 @@ Now they only update if the block is broken and replaced, reducing the lag.
 They do have a smart render bounding box, but if you break the chain conveyor, it just expands all the way to coordinate 0,0,0.
 Pretty unique, huh?
 I've seen in my worlds entire bounding boxes going all the way for thousands of blocks.
+
+## Config
+Every change can be turned off in `config/smart_bounds-client.toml` (`mechanicalArms`, `belts`, `chainConveyors`, `factoryPanels`, `frogports`, `psiAndDeployers`, `rollers`).
+If something from one of these blocks disappears while it is still on screen, turn off that option and open an issue.

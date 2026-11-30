@@ -1,0 +1,15 @@
+Dependencies
+- Requires NeoForge 21.1.265 or newer
+- Works with Create 6.0.10 and 6.0.11; versions older than 6.0.10 are no longer supported
+- MixinExtras is no longer bundled: NeoForge already provides it
+
+Fixes
+- Factory Gauge connections coming from the east or south edge of the render bounds no longer disappear too early
+- Factory Gauge and Chain Conveyor render bounds now update when a connection is replaced by another one, not only when the number of connections changes
+- Belt segments other than the first one keep a one-block render bound instead of a box as long as the whole belt
+
+Performance
+- Frog Ports compute their render bounds once per target instead of looking up the chain position twice every frame
+
+New
+- Client config (`config/smart_bounds-client.toml`) to turn off the smaller render bounds for each block type

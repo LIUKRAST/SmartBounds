@@ -5,6 +5,7 @@ import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlock;
 import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelBlockEntity;
 import com.simibubi.create.content.logistics.factoryBoard.FactoryPanelPosition;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
+import net.liukrast.smartbounds.SmartBoundsConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -20,62 +21,60 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.EnumMap;
-import java.util.stream.Stream;
+import java.util.HashSet;
+import java.util.Set;
 
 @Mixin(FactoryPanelBlockEntity.class)
 public abstract class FactoryPanelBlockEntityMixin extends SmartBlockEntity {
     @Shadow public EnumMap<FactoryPanelBlock.PanelSlot, FactoryPanelBehaviour> panels;
 
+    @Unique
+    private Set<BlockPos> smart_bounds$connectionsBefore = Set.of();
+
     public FactoryPanelBlockEntityMixin(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
     }
 
+    @Unique
+    private Set<BlockPos> smart_bounds$connectedPositions() {
+        Set<BlockPos> positions = new HashSet<>();
+        for(var panel : panels.values()) {
+            panel.targetedBy.keySet().stream().map(FactoryPanelPosition::pos).forEach(positions::add);
+            positions.addAll(panel.targetedByLinks.keySet());
+        }
+        return positions;
+    }
+
     @Inject(method = "createRenderBoundingBox", at = @At("HEAD"), cancellable = true)
     private void createRenderBoundingBox(CallbackInfoReturnable<AABB> cir) {
-        var that = FactoryPanelBlockEntity.class.cast(this);
-        var pos = that.getBlockPos();
+        if(!SmartBoundsConfig.enabled(SmartBoundsConfig.FACTORY_PANELS)) return;
+        var pos = getBlockPos();
         double minX = pos.getX();
         double minY = pos.getY();
         double minZ = pos.getZ();
-        double maxX = pos.getX()+1;
-        double maxY = pos.getY()+1;
-        double maxZ = pos.getZ()+1;
-        for(var panel : that.panels.values()) {
-            for(BlockPos fPos : Stream.concat(
-                    panel.targetedBy.keySet().stream().map(FactoryPanelPosition::pos),
-                    panel.targetedByLinks.keySet().stream()
-            ).toList()) {
-                if(fPos.getX() < minX) minX = fPos.getX();
-                if(fPos.getY() < minY) minY = fPos.getY();
-                if(fPos.getZ() < minZ) minZ = fPos.getZ();
-                if(fPos.getX() > maxX) maxX = fPos.getX()+1;
-                if(fPos.getY() > maxY-1) maxY = fPos.getY()+1;
-                if(fPos.getZ() > maxZ) maxZ = fPos.getZ()+1;
-            }
+        double maxX = pos.getX() + 1;
+        double maxY = pos.getY() + 1;
+        double maxZ = pos.getZ() + 1;
+        for(BlockPos fPos : smart_bounds$connectedPositions()) {
+            minX = Math.min(minX, fPos.getX());
+            minY = Math.min(minY, fPos.getY());
+            minZ = Math.min(minZ, fPos.getZ());
+            maxX = Math.max(maxX, fPos.getX() + 1);
+            maxY = Math.max(maxY, fPos.getY() + 1);
+            maxZ = Math.max(maxZ, fPos.getZ() + 1);
         }
         cir.setReturnValue(new AABB(minX, minY, minZ, maxX, maxY, maxZ));
     }
 
-    @Unique
-    private int smart_bounds$connectionsSize;
-
     @Inject(method = "read", at = @At("HEAD"))
     private void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket, CallbackInfo ci) {
-        smart_bounds$connectionsSize = 0;
-        for(var panel : panels.values()) {
-            smart_bounds$connectionsSize+= panel.targetedBy.size();
-            smart_bounds$connectionsSize+=panel.targetedByLinks.size();
-        }
+        smart_bounds$connectionsBefore = smart_bounds$connectedPositions();
     }
 
     @Inject(method = "read", at = @At("TAIL"))
     private void read$1(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket, CallbackInfo ci) {
-        int k = 0;
-        for(var panel : panels.values()) {
-            k+= panel.targetedBy.size();
-            k+=panel.targetedByLinks.size();
-        }
-        if(k != smart_bounds$connectionsSize && level != null && level.isClientSide)
+        if(level != null && level.isClientSide && !smart_bounds$connectionsBefore.equals(smart_bounds$connectedPositions()))
             invalidateRenderBoundingBox();
+        smart_bounds$connectionsBefore = Set.of();
     }
 }
