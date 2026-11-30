@@ -1,7 +1,7 @@
 modLoader = "javafml"
 loaderVersion = "${loader_version_range}"
 license = "${mod_license}"
-issueTrackerURL="https://github.com/LIUKRAST/SmartBounds"
+issueTrackerURL="https://github.com/LIUKRAST/SmartBounds/issues"
 
 [[mods]]
 modId = "${mod_id}"
