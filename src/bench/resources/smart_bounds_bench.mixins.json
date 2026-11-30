@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.liukrast.smartbounds.bench.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "BlockEntityRenderDispatcherMixin",
+    "CachedRenderBBBlockEntityInvoker"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

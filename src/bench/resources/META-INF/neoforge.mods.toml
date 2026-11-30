@@ -1,0 +1,11 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="smart_bounds_bench"
+version="0.0.0"
+displayName="Smart Bounds Benchmark"
+
+[[mixins]]
+config="smart_bounds_bench.mixins.json"
